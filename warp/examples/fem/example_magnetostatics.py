@@ -162,6 +162,8 @@ def curl_expr(s: fem.Sample, u: fem.Field):
 
 class Example:
     def __init__(self, quiet=False, mesh: str = "grid", resolution=32, domain_radius=2.0, current=1.0e6, fp64=False):
+        self._quiet = quiet
+
         # We mesh the unit disk by first meshing the unit square, then building a deformed geometry
         # from an implicit mapping field
 
@@ -250,7 +252,7 @@ class Example:
         fem.project_linear_system(lhs, rhs, dirichlet_bd_proj)
 
         # The curl-based load is orthogonal to the gradient nullspace.
-        fem_example_utils.bsr_cg(lhs, b=rhs, x=self.A_field.dof_values, method="cr", max_iters=250, quiet=False)
+        fem_example_utils.bsr_cg(lhs, b=rhs, x=self.A_field.dof_values, method="cr", max_iters=250, quiet=self._quiet)
 
         # compute B as curl(A)
         fem.interpolate(curl_expr, dest=self.B_field, fields={"u": self.A_field})
