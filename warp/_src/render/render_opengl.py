@@ -3411,7 +3411,7 @@ Instances: {len(self._instances)}"""
         """Create a reference (instance) with the given name to the given path."""
 
         if path in self._instances:
-            _, body, shape, _, original_scale, color1, color2 = self._instances[path]
+            _, body, shape, _, original_scale, color1, color2, _ = self._instances[path]
             if color is not None:
                 color1 = color2 = color
             self.add_shape_instance(name, shape, body, pos, rot, scale or original_scale, color1, color2)
