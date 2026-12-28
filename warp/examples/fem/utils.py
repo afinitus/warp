@@ -631,7 +631,7 @@ class Plot:
 
     def add_field(self, name: str, field: fem.DiscreteField):
         if self._usd_renderer is not None:
-            self._render_to_usd(field)
+            self._render_to_usd(name, field)
 
         if name not in self._fields:
             field_clone = field.space.make_field(space_partition=field.space_partition)
@@ -652,7 +652,7 @@ class Plot:
                 values = np.linalg.norm(values, axis=1)
 
         if field.space.dimension == 2:
-            z = values if values.ndim == 1 else np.zeros((points.shape[0], 1))
+            z = values.reshape(-1, 1) if values.ndim == 1 else np.zeros((points.shape[0], 1))
             points = np.hstack((points, z))
 
             if hasattr(field.space, "node_triangulation"):
