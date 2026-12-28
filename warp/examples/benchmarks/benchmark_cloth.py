@@ -228,8 +228,8 @@ def run_benchmark(mode, dim, timers, render=False):
         else:
             raise RuntimeError("Unknown simulation backend")
 
-            # run one warm-up iteration to accurately measure initialization time (some engines do lazy init)
-            positions = integrator.simulate(sim_dt, sim_substeps)
+        # run one warm-up iteration to accurately measure initialization time (some engines do lazy init)
+        positions = integrator.simulate(sim_dt, sim_substeps)
 
     label = f"Dim ({dim}^2)"
 
